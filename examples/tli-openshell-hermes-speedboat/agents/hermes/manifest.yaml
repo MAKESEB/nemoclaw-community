@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: tli-openshell-hermes-speedboat
+description: Hermes inside OpenShell with Make/Speedboat as the SaaS and files broker
+runtime:
+  agent: hermes
+  shell: openshell
+  providers:
+    - inference.local
+    - tli-speedboat-mcp
+skills:
+  - make-saas-router
+  - speedboat-files
+  - safe-code-runner
+disabled:
+  - native-email
+  - imap
+  - smtp
+  - bundled-saas-skills
+  - cronjob

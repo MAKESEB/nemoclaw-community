@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+id: tli-speedboat-mcp
+display_name: TLI Make/Speedboat MCP
+description: Make/Speedboat MCP endpoint for SaaS integrations, connections, and durable files
+category: knowledge
+credentials:
+  - name: bearer_token
+    description: Make/Speedboat MCP bearer token stored by OpenShell, never by Hermes
+    env_vars: [SPEEDBOAT_MCP_BEARER_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints:
+  - host: eu1.make.net
+    port: 443
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow:
+          method: POST
+          path: /mcp
+      - allow:
+          method: GET
+          path: /mcp
+binaries:
+  - /usr/bin/python3
+  - /usr/bin/python3.13
+  - /opt/hermes/.venv/bin/python
+  - /opt/hermes/.venv/bin/hermes
+  - /usr/local/bin/hermes
