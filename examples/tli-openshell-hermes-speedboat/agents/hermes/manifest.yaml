@@ -9,11 +9,45 @@ runtime:
   providers:
     - inference.local
     - tli-speedboat-mcp
-skills:
-  - make-saas-router
-  - speedboat-files
-  - safe-code-runner
+toolsets:
+  enabled:
+    - code_execution
+    - mcp
+  disabled:
+    - web
+    - terminal
+    - file
+    - vision
+    - skills
+    - todo
+    - memory
+    - session_search
+    - clarify
+    - delegation
+    - browser
+    - browser-cdp
+    - computer_use
+    - messaging
+    - cronjob
+    - native-email
+    - imap
+    - smtp
+    - bundled-saas-skills
 disabled:
+  - web
+  - terminal
+  - file
+  - vision
+  - skills
+  - todo
+  - memory
+  - session_search
+  - clarify
+  - delegation
+  - browser
+  - browser-cdp
+  - computer_use
+  - messaging
   - native-email
   - imap
   - smtp

@@ -28,14 +28,18 @@ grep -q "SPEEDBOAT_MCP_BEARER_TOKEN" providers/speedboat-mcp.yaml
 echo "[static] checking Hermes config generator"
 grep -q "oshermes_saas" agents/hermes/generate-config.ts
 grep -q "http://127.0.0.1:8787/mcp" agents/hermes/generate-config.ts
+grep -q '"code_execution"' agents/hermes/generate-config.ts
+grep -q '"mcp"' agents/hermes/generate-config.ts
 grep -q ".no-bundled-skills" agents/hermes/Dockerfile
 grep -q "/sandbox/AGENTS.md" agents/hermes/Dockerfile
+! grep -q "COPY --chown=sandbox:sandbox agents/hermes/skills" agents/hermes/Dockerfile
 
 echo "[static] checking forbidden native SaaS assets"
 test ! -d agents/hermes/skills/outlook-email-search
 test ! -d agents/hermes/skills/slack-channel-finder
 test ! -d agents/hermes/skills/slack-channel-summarizer
 test ! -d agents/hermes/skills/github-readonly-live
+test ! -d agents/hermes/skills
 test ! -d agents/hermes/bridges/outlook
 test ! -d agents/hermes/bridges/cron
 

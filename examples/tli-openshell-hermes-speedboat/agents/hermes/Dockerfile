@@ -286,13 +286,13 @@ RUN chmod 644 /usr/local/lib/nemoclaw/sandbox-init.sh
 COPY agents/hermes/start.sh /usr/local/bin/nemoclaw-start
 RUN chmod 755 /usr/local/bin/nemoclaw-start
 
-# Copy bundled agent memories and skills into the writable state directories.
-# These are baked at build time so the agent knows its capabilities on first run
-# without requiring a network fetch. The sandbox user owns these files.
+# Copy bounded agent instructions into the writable state directories. This
+# distribution deliberately installs no local Hermes skills: Make/Speedboat
+# Files/Knowledge is the durable skill/artifact surface, and Hermes sees it only
+# through oshermes_saas.
 COPY --chown=sandbox:sandbox agents/hermes/SOUL.md /sandbox/.hermes-data/SOUL.md
 COPY --chown=sandbox:sandbox agents/hermes/HERMES.md /sandbox/HERMES.md
 COPY --chown=sandbox:sandbox agents/hermes/HERMES.md /sandbox/AGENTS.md
-COPY --chown=sandbox:sandbox agents/hermes/skills/ /sandbox/.hermes-data/skills/
 
 # Build args for config that varies per deployment.
 ARG NEMOCLAW_MODEL=nvidia/nemotron-3-super-120b-a12b
@@ -318,7 +318,8 @@ USER sandbox
 # SECURITY: Uses a separate script file instead of inline code to avoid
 # code injection via build-arg interpolation (same concern as OpenClaw C-2).
 RUN node /opt/nemoclaw-generate-config.ts
-RUN touch /sandbox/.hermes-data/.no-bundled-skills
+RUN mkdir -p /sandbox/.hermes-data/skills \
+    && touch /sandbox/.hermes-data/.no-bundled-skills
 
 # Install NemoClaw plugin into Hermes
 RUN mkdir -p /sandbox/.hermes-data/plugins/nemoclaw \

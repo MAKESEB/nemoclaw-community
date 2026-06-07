@@ -12,19 +12,7 @@ function main() {
   const baseUrl = process.env.NEMOCLAW_INFERENCE_BASE_URL || "https://inference.local/v1";
 
   const allowedToolsets = [
-    "web",
-    "terminal",
-    "file",
     "code_execution",
-    "vision",
-    "skills",
-    "todo",
-    "memory",
-    "session_search",
-    "clarify",
-    "delegation",
-    "browser",
-    "computer_use",
     "mcp",
   ];
 
@@ -44,7 +32,7 @@ function main() {
       reasoning_effort: "medium",
     },
     memory: {
-      memory_enabled: true,
+      memory_enabled: false,
       user_profile_enabled: false,
     },
     skills: {
@@ -52,6 +40,19 @@ function main() {
     },
     toolsets: allowedToolsets,
     disabled_toolsets: [
+      "web",
+      "terminal",
+      "file",
+      "vision",
+      "skills",
+      "todo",
+      "memory",
+      "session_search",
+      "clarify",
+      "delegation",
+      "browser",
+      "browser-cdp",
+      "computer_use",
       "messaging",
       "cronjob",
       "email",
@@ -59,7 +60,9 @@ function main() {
       "google-workspace",
       "slack",
       "discord",
+      "discord_admin",
       "telegram",
+      "whatsapp",
     ],
     mcp_servers: {
       oshermes_saas: {

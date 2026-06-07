@@ -11,7 +11,8 @@ The shape is intentionally upstream-friendly:
   patch OpenShell core.
 - Hermes receives no raw OpenAI, Make, OAuth, or router tokens.
 - OpenShell providers hold credentials and the L7 proxy rewrites placeholders.
-- Hermes sees only the curated local MCP server `oshermes_saas` for SaaS/files.
+- Hermes sees only code execution plus the curated local MCP server
+  `oshermes_saas` for SaaS/files/connections.
 
 ## Architecture
 
@@ -47,18 +48,20 @@ flowchart TB
 
 ## What Hermes Can Do
 
-Allowed local capabilities:
+Allowed runtime capabilities:
 
-- terminal
-- file
 - code execution
-- skills
-- memory
-- browser/web/computer-use/delegation when Hermes supports them
 - MCP through `oshermes_saas`
 
 Disabled or deliberately absent:
 
+- terminal
+- local file tools
+- browser/web/computer-use
+- skills
+- memory
+- delegation
+- messaging
 - native email paths
 - IMAP/SMTP
 - bundled SaaS skills such as Himalaya or direct workspace SDKs
@@ -152,7 +155,17 @@ Expected behavior:
 - Existing Make/Speedboat connections are used when present.
 - Missing connections produce exactly one auth request.
 - Skill/report artifacts are written through Speedboat Files/Knowledge.
-- No native IMAP/Himalaya/workspace SDK path is used.
+- No native IMAP/Himalaya/workspace SDK, browser, local file, terminal, memory,
+  delegation, messaging, cron, or local skill path is used.
+
+Expected Hermes banner shape:
+
+```text
+Available Tools
+code_execution: execute_code
+MCP Servers
+oshermes_saas (http) - ok
+```
 
 ## Security Checks
 
